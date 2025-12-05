@@ -1,0 +1,8 @@
+benchmark:
+  output_dir: results/benchmarks
+  progress_state_path: results/progress.json
+  progress_update_interval_runs: 1
+  timeout_per_request_sec: 120
+  seed: 42
+
+

@@ -1,0 +1,50 @@
+text_conversations:
+  - id: general_assistant_chat_short
+    description: Simple multi-turn assistant chat with relatively short input (~200-400 tokens depending on model tokenizer).
+    runs: 20
+    system_prompt: You are a helpful assistant.
+    conversation_turns:
+      - user: Hello, can you briefly introduce yourself?
+      - user: What are some good practices for staying productive while working from home?
+      - user: Can you summarize your previous answer in one sentence?
+
+  - id: long_context_chat
+    description: Assistant chat with a long embedded context paragraph to approximate a large input size (~2000-4000 tokens depending on tokenizer).
+    runs: 20
+    system_prompt: >
+      You are a helpful assistant. You will first read a long context and then answer user questions about it.
+      Focus on being concise but accurate.
+    conversation_turns:
+      - user: >
+          Here is a long context. Please read it carefully but do not answer yet.
+          In a rapidly evolving technological landscape, organizations across industries are investing in artificial
+          intelligence and machine learning to gain competitive advantages, streamline operations, and unlock new
+          business models. Large language models (LLMs) have emerged as a powerful class of AI systems capable of
+          understanding and generating human-like text, supporting tasks such as drafting documents, summarizing
+          information, writing code, and answering complex questions. However, deploying LLMs in production requires
+          careful evaluation of their performance, latency, and resource consumption across different hardware
+          environments. Companies often need to benchmark multiple open-source and proprietary models, including
+          variants with different parameter counts, quantization strategies, and architectural optimizations.
+          Understanding how models behave with both short prompts and long-context inputs is essential for building
+          robust applications. Long-context scenarios may involve multi-page documents, conversation histories, or
+          combined text and metadata, significantly increasing input token counts and putting pressure on attention
+          mechanisms and memory usage. At the same time, users expect interactive response times, particularly in
+          chat-based applications, where delays of several seconds can degrade the user experience. As a result,
+          engineering teams must carefully measure end-to-end latency, tokens processed per second, and total
+          throughput under realistic workloads. They may also compare behavior across CPU-only environments,
+          consumer GPUs, and data center accelerators to make informed infrastructure decisions. This kind of
+          benchmarking framework typically includes configurable scenarios, synthetic and real data, and detailed
+          logging of metrics in a structured format such as JSON. It often supports both text-only and multimodal
+          models, enabling evaluation of image captioning, visual question answering, and document understanding
+          tasks alongside pure text conversations.
+      - user: Based on the context above, can you summarize the main benchmarking challenges in two or three sentences?
+      - user: Now, given the same context, list three reasons why measuring tokens per second is important.
+
+image_conversations:
+  - id: image_captioning_simple
+    description: Describe the main content of the image.
+    runs: 10
+    image_path: data/images
+    prompt: Please describe the main objects and scene in this image in two or three sentences.
+
+
